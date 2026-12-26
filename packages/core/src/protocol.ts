@@ -2077,6 +2077,7 @@ export const EventBody = z.discriminatedUnion("type", [
   }),
   z.object({ type: z.literal("plugin.set"), plugin: PluginId, on: z.boolean() }),
   z.object({ type: z.literal("notifications.set"), on: z.boolean() }),
+  z.object({ type: z.literal("models.set"), models: ModelSettings }),
   z.object({
     type: z.literal("handoff.asked"),
     handoff: Handoff.pick({
@@ -2259,6 +2260,7 @@ export const Command = z.discriminatedUnion("type", [
   z.object({ type: z.literal("plugin.set"), plugin: PluginId, on: z.boolean() }),
   z.object({ type: z.literal("plugin.give"), plugin: PluginId, botId: BotId }),
   z.object({ type: z.literal("notifications.set"), on: z.boolean() }),
+  z.object({ type: z.literal("models.set"), models: ModelSettings }),
   z.object({
     type: z.literal("bot.create"),
     name: BotName.optional(),
@@ -2870,6 +2872,7 @@ export type AppState = {
   plugins: Partial<Record<PluginId, boolean>>;
   notificationsOff?: boolean;
   notificationsOnAt?: number;
+  models?: ModelSettings;
   handoffs: Record<string, Handoff>;
   t3Threads: Record<string, T3Thread>;
   t3Watch?: Record<string, { since: number }>;
